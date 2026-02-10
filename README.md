@@ -8,6 +8,23 @@ This project demonstrates a complete CI/CD pipeline using GitHub Actions, Docker
 - `Dockerfile`: Configuration for containerizing the application.
 - `.github/workflows/deploy.yml`: The CI/CD pipeline definition.
 
+## Architecture
+
+```mermaid
+graph LR
+    User[Developer] -- Push Code --> GitHub[GitHub Repo]
+    GitHub -- Trigger --> Actions[GitHub Actions]
+    subgraph CI_CD_Pipeline
+        Actions -- 1. Test --> Test[Run Tests]
+        Test -- 2. Build --> Build[Build Image]
+        Build -- 3. Push --> DockerHub[Docker Hub]
+        DockerHub -- Pull Image --> EC2[AWS EC2]
+    end
+    EC2 -- Deploy --> Container[App Container]
+    Browser[User Browser] -- Access --> EC2
+```
+
+
 ## Setup Instructions
 
 ### 1. Push to GitHub
